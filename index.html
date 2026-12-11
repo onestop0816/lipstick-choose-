@@ -1,0 +1,677 @@
+# lipstick-choose-
+Choose your lipstick
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LipMatch｜命定唇彩挑選指南</title>
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts 繁體中文字體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- =========================================================
+       【追蹤碼區塊】二選一（或全裝）：
+       去 Microsoft Clarity 或 Google Analytics 4 複製追蹤碼後，
+       直接貼在下方註解線之間即可。
+       ========================================================= -->
+
+  <!-- 範例 1：Microsoft Clarity（取消註解並把 YOUR_CLARITY_ID 換成你的專案代碼）
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "YOUR_CLARITY_ID");
+  </script>
+  -->
+
+  <!-- 範例 2：Google Analytics 4（取消註解並把 G-XXXXXXXXXX 換成你的評估 ID）
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <!-- ========================================================= -->
+
+  <style>
+    :root {
+      --bg-cream: #fdf8f6;
+      --rose-main: #b85d66;
+      --rose-dark: #8f3f48;
+      --rose-soft: #f6e6e8;
+      --text-main: #33292a;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+    }
+
+    /* 導覽列 */
+    .navbar {
+      background-color: rgba(253, 248, 246, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #eedcdd;
+    }
+    .navbar-brand {
+      font-weight: 700;
+      color: var(--rose-main) !important;
+      letter-spacing: 0.5px;
+    }
+
+    /* 主視覺 */
+    .hero-section {
+      background: linear-gradient(135deg, #fff5f5 0%, #f8e1e4 100%);
+      border-radius: 24px;
+      padding: 2.75rem 2rem;
+    }
+    .btn-rose {
+      background-color: var(--rose-main);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.6rem 1.75rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .btn-rose:hover {
+      background-color: var(--rose-dark);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* 條件選擇器 */
+    .filter-card {
+      background: #ffffff;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(184, 93, 102, 0.08);
+    }
+    .filter-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--rose-dark);
+      margin-bottom: 0.6rem;
+    }
+    .btn-outline-rose {
+      color: var(--text-main);
+      border: 1.5px solid #e4cdd0;
+      border-radius: 50px;
+      background-color: #fff;
+      font-size: 0.88rem;
+      padding: 0.45rem 1rem;
+      transition: all 0.15s ease;
+    }
+    .btn-outline-rose:hover {
+      background-color: var(--rose-soft);
+      border-color: var(--rose-main);
+      color: var(--rose-dark);
+    }
+    .btn-check:checked + .btn-outline-rose {
+      background-color: var(--rose-main);
+      border-color: var(--rose-main);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(184, 93, 102, 0.28);
+    }
+
+    /* 唇彩卡片與色票 */
+    .lip-card {
+      border: none;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+    .lip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(184, 93, 102, 0.15);
+    }
+    .swatch-banner {
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #faf3f2;
+    }
+    .swatch-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), inset 0 -6px 10px rgba(0, 0, 0, 0.15);
+      position: relative;
+    }
+    /* 水光與鏡面反光效果 */
+    .swatch-circle.gloss-effect::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      width: 20px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-28deg);
+    }
+    .match-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--rose-main);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.3rem 0.7rem;
+      border-radius: 50px;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 50px;
+      background: var(--rose-soft);
+      color: var(--rose-dark);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+
+    /* 手風琴 Q&A */
+    .accordion-button:not(.collapsed) {
+      background-color: var(--rose-soft);
+      color: var(--rose-dark);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 響應式導覽列（手機自動縮為漢堡選單） -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">LipMatch 唇彩挑選指南</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="切換選單">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#finder">條件篩選</a></li>
+          <li class="nav-item"><a class="nav-link" href="#results">推薦結果</a></li>
+          <li class="nav-item"><a class="nav-link" href="#guide">選色小教室</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 my-md-5">
+
+    <!-- 2. 主視覺區 -->
+    <section class="hero-section mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7">
+          <span class="badge rounded-pill text-bg-light text-danger mb-2 px-3 py-2">個人化唇彩配對系統</span>
+          <h1 class="display-6 fw-bold mb-3">30 秒找到你的命定唇彩</h1>
+          <p class="text-muted mb-4">
+            買唇彩總是顯黑、踩雷或太乾？只要選擇你的<strong>膚色、預算、喜好質地與使用場合</strong>，立即幫你挑出最適合的開架與專櫃推薦色號。
+          </p>
+          <a href="#finder" class="btn btn-rose">開始挑選我的唇彩 ↓</a>
+        </div>
+        <div class="col-12 col-lg-5 text-center">
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <div class="text-center">
+              <div class="swatch-circle mx-auto mb-2" style="background:#b5534c;"></div>
+              <small class="text-muted">暖茶奶杏</small>
+            </div>
+            <div class="text-center">
+              <div class="swatch-circle gloss-effect mx-auto mb-2" style="background:#c45a6e;"></div>
+              <small class="text-muted">冰透玫瑰</small>
+            </div>
+            <div class="text-center">
+              <div class="swatch-circle mx-auto mb-2" style="background:#962d28;"></div>
+              <small class="text-muted">顯白紅棕</small>
+            </div>
+            <div class="text-center">
+              <div class="swatch-circle gloss-effect mx-auto mb-2" style="background:#8a3048;"></div>
+              <small class="text-muted">微醺莓果</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 四大條件互動篩選區 -->
+    <section id="finder" class="mb-5">
+      <div class="card filter-card p-4 p-md-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <h2 class="h4 fw-bold mb-1">Step 1. 選擇你的個人條件</h2>
+            <p class="text-muted small mb-0">點選按鈕後，下方清單將即時依「契合度」重新排序。</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="resetBtn">重設條件</button>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <!-- 條件 1：膚色 -->
+          <div class="col-12 col-md-6">
+            <div class="filter-label">1. 你的膚色色調</div>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="radio" class="btn-check" name="skin" id="skin-cool" value="cool">
+              <label class="btn btn-outline-rose" for="skin-cool">冷白皮</label>
+
+              <input type="radio" class="btn-check" name="skin" id="skin-neutral" value="neutral" checked>
+              <label class="btn btn-outline-rose" for="skin-neutral">自然中性皮</label>
+
+              <input type="radio" class="btn-check" name="skin" id="skin-warm" value="warm">
+              <label class="btn btn-outline-rose" for="skin-warm">暖黃皮</label>
+
+              <input type="radio" class="btn-check" name="skin" id="skin-olive" value="olive">
+              <label class="btn btn-outline-rose" for="skin-olive">橄欖／健康肌</label>
+            </div>
+          </div>
+
+          <!-- 條件 2：價位預算 -->
+          <div class="col-12 col-md-6">
+            <div class="filter-label">2. 價位預算偏好</div>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="radio" class="btn-check" name="budget" id="budget-all" value="all" checked>
+              <label class="btn btn-outline-rose" for="budget-all">預算不限</label>
+
+              <input type="radio" class="btn-check" name="budget" id="budget-low" value="low">
+              <label class="btn btn-outline-rose" for="budget-low">開架 $500 ↓</label>
+
+              <input type="radio" class="btn-check" name="budget" id="budget-mid" value="mid">
+              <label class="btn btn-outline-rose" for="budget-mid">輕奢 $500–$1,000</label>
+
+              <input type="radio" class="btn-check" name="budget" id="budget-high" value="high">
+              <label class="btn btn-outline-rose" for="budget-high">專櫃 $1,000 ↑</label>
+            </div>
+          </div>
+
+          <!-- 條件 3：喜好質地 -->
+          <div class="col-12 col-md-6">
+            <div class="filter-label">3. 喜歡的唇彩質地</div>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="radio" class="btn-check" name="texture" id="tex-matte" value="matte">
+              <label class="btn btn-outline-rose" for="tex-matte">霧面（柔焦微霧）</label>
+
+              <input type="radio" class="btn-check" name="texture" id="tex-velvet" value="velvet">
+              <label class="btn btn-outline-rose" for="tex-velvet">啞光（極致粉霧）</label>
+
+              <input type="radio" class="btn-check" name="texture" id="tex-dewy" value="dewy" checked>
+              <label class="btn btn-outline-rose" for="tex-dewy">水光（清透潤澤）</label>
+
+              <input type="radio" class="btn-check" name="texture" id="tex-glossy" value="glossy">
+              <label class="btn btn-outline-rose" for="tex-glossy">鏡面（成膜玻璃唇）</label>
+            </div>
+          </div>
+
+          <!-- 條件 4：使用場合 -->
+          <div class="col-12 col-md-6">
+            <div class="filter-label">4. 主要使用場合</div>
+            <div class="d-flex flex-wrap gap-2">
+              <input type="radio" class="btn-check" name="occasion" id="occ-daily" value="daily" checked>
+              <label class="btn btn-outline-rose" for="occ-daily">日常上學／素顏</label>
+
+              <input type="radio" class="btn-check" name="occasion" id="occ-work" value="work">
+              <label class="btn btn-outline-rose" for="occ-work">上班通勤</label>
+
+              <input type="radio" class="btn-check" name="occasion" id="occ-date" value="date">
+              <label class="btn btn-outline-rose" for="occ-date">約會聚餐</label>
+
+              <input type="radio" class="btn-check" name="occasion" id="occ-party" value="party">
+              <label class="btn btn-outline-rose" for="occ-party">派對／重要場合</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4 pt-2">
+          <a href="#results" class="btn btn-rose">查看我的推薦結果 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 推薦結果區（RWD：手機1欄、平板2欄、桌機3欄） -->
+    <section id="results" class="mb-5">
+      <div class="mb-3">
+        <h2 class="h4 fw-bold mb-1">Step 2. 為你精選的 Top 6 推薦唇彩</h2>
+        <p class="text-muted small mb-0" id="currentConditionText"></p>
+      </div>
+      <div class="row g-4" id="productList"></div>
+    </section>
+
+    <!-- 5. 選色小教室（Bootstrap Accordion） -->
+    <section id="guide" class="mb-5">
+      <h2 class="h4 fw-bold mb-3">新手選色 Q&A 小教室</h2>
+      <div class="accordion shadow-sm rounded-4 overflow-hidden" id="lipFaq">
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              怎麼快速判斷自己是冷白皮、暖黃皮還是橄欖皮？
+            </button>
+          </h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#lipFaq">
+            <div class="accordion-body text-muted">
+              在自然光下觀察手腕內側血管：偏<strong>藍紫色</strong>屬於冷白皮；偏<strong>綠色</strong>屬於暖黃皮；藍紫與綠色皆有則是自然中性皮。若膚色帶點青黃調、擦亮橘或螢光粉容易顯暗沉，通常為橄欖皮。
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              「霧面 vs 啞光」、「水光 vs 鏡面」差別在哪裡？
+            </button>
+          </h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#lipFaq">
+            <div class="accordion-body text-muted">
+              <strong>霧面</strong>帶柔和絲絨感、較能修飾唇紋；<strong>啞光</strong>完全無光澤、顯色度與持妝力最強。<br>
+              <strong>水光</strong>偏向潤唇膏般的輕透水潤感；<strong>鏡面</strong>塗抹靜置後會成膜，呈現立體玻璃唇光澤。
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              深唇人挑水光或鏡面唇釉容易不顯色怎麼辦？
+            </button>
+          </h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#lipFaq">
+            <div class="accordion-body text-muted">
+              建議優先選擇<strong>紅棕、無花果、肉桂豆沙</strong>等中深明度色號，或先用粉底餘粉輕拍唇周遮瑕再疊擦，就能讓色號更準確顯色。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="text-center py-4 border-top text-muted small bg-white">
+    <div class="container">
+      LipMatch 命定唇彩挑選指南｜期末網站專題作品（Bootstrap 5 RWD）
+    </div>
+  </footer>
+
+  <!-- 詳細試色彈跳視窗（Bootstrap Modal） -->
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="modalTitle">色號詳情</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-rose btn-sm" data-bs-dismiss="modal">關閉視窗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- 唇彩資料庫與配對演算法 -->
+  <script>
+    const labels = {
+      skin: { cool: '冷白皮', neutral: '自然中性皮', warm: '暖黃皮', olive: '橄欖／健康肌' },
+      budget: { all: '預算不限', low: '開架 $500↓', mid: '輕奢 $500–$1,000', high: '專櫃 $1,000↑' },
+      texture: { matte: '霧面', velvet: '啞光', dewy: '水光', glossy: '鏡面' },
+      occasion: { daily: '日常上學', work: '上班通勤', date: '約會聚餐', party: '派對場合' }
+    };
+
+    const lipProducts = [
+      {
+        id: 1, brand: "ROM&ND", name: "果汁唇釉 #23 核桃果仁", hex: "#A6534C",
+        price: 399, budget: "low", texture: "glossy",
+        skinTones: ["warm", "neutral", "olive"], occasions: ["daily", "date"],
+        highlight: "成膜快、不黏膩，帶紅棕調的溫柔烤奶色，素顏薄擦也提氣色。",
+        tip: "塗完靜待 15 秒不要抿嘴，玻璃鏡面光澤最完整。"
+      },
+      {
+        id: 2, brand: "KATE", name: "怪獸級持色唇膏 #03 暖陽奶茶", hex: "#C27564",
+        price: 430, budget: "low", texture: "dewy",
+        skinTones: ["warm", "neutral"], occasions: ["daily", "work"],
+        highlight: "開架持色王者，水潤不乾澀，低飽和奶茶色上學通勤百搭不出錯。",
+        tip: "自然清透款，深唇建議疊擦兩層更顯色。"
+      },
+      {
+        id: 3, brand: "Peripera", name: "冰糖水光唇釉 #03 玫瑰冰茶", hex: "#BD5E6E",
+        price: 320, budget: "low", texture: "glossy",
+        skinTones: ["cool", "neutral"], occasions: ["daily", "date"],
+        highlight: "冷調清透玫瑰粉，瞬間提亮膚色，減齡又有透明感。",
+        tip: "染唇力中上，卸妝記得使用眼唇專用卸妝液。"
+      },
+      {
+        id: 4, brand: "Maybelline", name: "超持久霧感液態唇膏 #135 旅人", hex: "#9E453B",
+        price: 360, budget: "low", texture: "velvet",
+        skinTones: ["warm", "olive"], occasions: ["date", "party"],
+        highlight: "聚餐吃飯幾乎不掉色的超強啞光，復古焦糖紅棕色氣場滿分。",
+        tip: "乾燥速度快，建議點塗唇中後用指腹快速暈染邊界。"
+      },
+      {
+        id: 5, brand: "INTO YOU", name: "女主角唇泥 #EM08 赤陶土色", hex: "#9A3F38",
+        price: 299, budget: "low", texture: "matte",
+        skinTones: ["warm", "olive", "neutral"], occasions: ["work", "date"],
+        highlight: "綿密泥狀質地能有效柔焦唇紋，顯白不挑黃皮與橄欖肌。",
+        tip: "上唇前先擦護唇膏再用衛生紙壓乾，妝感最服貼。"
+      },
+      {
+        id: 6, brand: "3CE", name: "柔霧唇釉 #TAUPE 磚紅土橘", hex: "#99362E",
+        price: 580, budget: "mid", texture: "matte",
+        skinTones: ["warm", "olive"], occasions: ["work", "party"],
+        highlight: "經典韓系磚紅棕色，薄擦知性提氣色、厚擦高級有氣勢。",
+        tip: "搭配大地色系眼妝最協調。"
+      },
+      {
+        id: 7, brand: "Laka", name: "果然持久水光唇釉 #108 鹹甜無花果", hex: "#AE535B",
+        price: 520, budget: "mid", texture: "glossy",
+        skinTones: ["cool", "neutral", "olive"], occasions: ["daily", "work", "date"],
+        highlight: "中性無花果玫瑰色，不挑膚色也不螢光，玻璃水光極透亮。",
+        tip: "中性安全色，不確定自己冷暖皮時選它最不易踩雷。"
+      },
+      {
+        id: 8, brand: "MAC", name: "絲柔粉霧唇膏 #Mull It Over 焦糖蜜桃", hex: "#C27D6D",
+        price: 850, budget: "mid", texture: "matte",
+        skinTones: ["warm", "neutral"], occasions: ["daily", "work"],
+        highlight: "溫柔知性的霧面杏桃奶茶色，滑順好推不卡皮，通勤首選。",
+        tip: "唇色較深者可作打底色，唇中疊擦深紅棕做咬唇妝。"
+      },
+      {
+        id: 9, brand: "MAC", name: "極自我鎖色唇釉 #99 濃郁莓果紅", hex: "#8B263B",
+        price: 980, budget: "mid", texture: "velvet",
+        skinTones: ["cool", "olive"], occasions: ["date", "party"],
+        highlight: "藍調濃郁紅莓啞光，冷白皮與橄欖肌擦上超級顯牙白。",
+        tip: "顯色度極高，約會可點塗唇中向外暈開呈現花瓣唇。"
+      },
+      {
+        id: 10, brand: "OPERA", name: "渲漾水色唇膏 #05 花嫁珊瑚", hex: "#DB6D67",
+        price: 520, budget: "mid", texture: "dewy",
+        skinTones: ["warm", "neutral", "cool"], occasions: ["daily", "date"],
+        highlight: "如潤唇膏般滑順保濕，帶自然好氣色的清透珊瑚粉，素顏必備。",
+        tip: "不需照鏡子也能隨手補擦，非常適合極乾唇。"
+      },
+      {
+        id: 11, brand: "YSL", name: "情挑誘光水唇膏 #122 曖昧無花果", hex: "#A84947",
+        price: 1580, budget: "high", texture: "dewy",
+        skinTones: ["warm", "neutral", "olive"], occasions: ["work", "date"],
+        highlight: "專櫃級水光潤澤感，暖調紅茶無花果色優雅顯貴氣，四季百搭。",
+        tip: "膏體較軟，每次轉出少量塗抹即可。"
+      },
+      {
+        id: 12, brand: "YSL", name: "奢華印記鎖心光唇釉 #610 冰烏龍奶凍", hex: "#B56A5C",
+        price: 1580, budget: "high", texture: "glossy",
+        skinTones: ["warm", "neutral"], occasions: ["daily", "work", "date"],
+        highlight: "輕盈水膜質地搭配烏龍奶茶色，高級質感與日常百搭兼具。",
+        tip: "薄擦一層呈現原生水嫩唇，疊擦兩層光澤更飽滿。"
+      },
+      {
+        id: 13, brand: "Dior", name: "癮誘粉漾潤唇膏 #001 嬰兒粉", hex: "#DE8FA0",
+        price: 1380, budget: "high", texture: "dewy",
+        skinTones: ["cool", "neutral"], occasions: ["daily", "work"],
+        highlight: "依唇部含水量自然校色，極致保濕，冷白皮素顏首選。",
+        tip: "也可在霧面唇彩前作為高保濕打底。"
+      },
+      {
+        id: 14, brand: "Giorgio Armani", name: "奢華絲絨訂製唇萃 #405 爛番茄紅", hex: "#B23022",
+        price: 1500, budget: "high", texture: "velvet",
+        skinTones: ["warm", "neutral", "olive"], occasions: ["date", "party"],
+        highlight: "顯白代表作！帶橘調的濃郁番茄紅，黃皮一擦立刻提亮一階。",
+        tip: "派對厚擦氣場全開，日常點三點暈開也很自然。"
+      },
+      {
+        id: 15, brand: "Chanel", name: "超炫耀的絲絨唇膏 #58 氣質紅棕", hex: "#8E3339",
+        price: 1580, budget: "high", texture: "matte",
+        skinTones: ["cool", "neutral", "olive"], occasions: ["work", "party"],
+        highlight: "低調有質感的玫瑰紅棕色，微霧絲絨妝效，重要會議或晚宴必備。",
+        tip: "橄欖皮擦這支能中和臉部泛黃感，非常顯質感。"
+      },
+      {
+        id: 16, brand: "Chanel", name: "超炫耀釉光唇萃 #75 焦糖栗子", hex: "#9E4F46",
+        price: 1580, budget: "high", texture: "glossy",
+        skinTones: ["warm", "olive"], occasions: ["work", "date", "party"],
+        highlight: "持色力優異的鏡面唇萃，溫潤栗子奶茶棕不沾杯也不顯老氣。",
+        tip: "薄塗靜置成膜後，用餐仍可維持大部分光澤。"
+      }
+    ];
+
+    function calculateMatch(product, prefs) {
+      let score = 0;
+      const matchedTags = [];
+
+      // 1. 膚色（35 分）
+      if (product.skinTones.includes(prefs.skin)) {
+        score += 35;
+        matchedTags.push(`適合${labels.skin[prefs.skin]}`);
+      }
+
+      // 2. 質地（30 分；相近霧面/光澤系給 18 分）
+      const matteGroup = ['matte', 'velvet'];
+      const glossGroup = ['dewy', 'glossy'];
+      if (product.texture === prefs.texture) {
+        score += 30;
+        matchedTags.push(`${labels.texture[product.texture]}質地`);
+      } else if (
+        (matteGroup.includes(product.texture) && matteGroup.includes(prefs.texture)) ||
+        (glossGroup.includes(product.texture) && glossGroup.includes(prefs.texture))
+      ) {
+        score += 18;
+        matchedTags.push(`相近${labels.texture[product.texture]}妝感`);
+      }
+
+      // 3. 預算（20 分）
+      if (prefs.budget === 'all' || product.budget === prefs.budget) {
+        score += 20;
+        if (prefs.budget !== 'all') matchedTags.push('符合預算');
+      } else if (
+        (prefs.budget === 'low' && product.budget === 'mid') ||
+        (prefs.budget === 'mid' && (product.budget === 'low' || product.budget === 'high')) ||
+        (prefs.budget === 'high' && product.budget === 'mid')
+      ) {
+        score += 8;
+      }
+
+      // 4. 場合（15 分）
+      if (product.occasions.includes(prefs.occasion)) {
+        score += 15;
+        matchedTags.push(`適合${labels.occasion[prefs.occasion]}`);
+      }
+
+      return { ...product, score, matchedTags };
+    }
+
+    function renderRecommendations() {
+      const prefs = {
+        skin: document.querySelector('input[name="skin"]:checked').value,
+        budget: document.querySelector('input[name="budget"]:checked').value,
+        texture: document.querySelector('input[name="texture"]:checked').value,
+        occasion: document.querySelector('input[name="occasion"]:checked').value
+      };
+
+      document.getElementById('currentConditionText').textContent =
+        `目前條件：${labels.skin[prefs.skin]}｜${labels.budget[prefs.budget]}｜${labels.texture[prefs.texture]}｜${labels.occasion[prefs.occasion]}`;
+
+      const ranked = lipProducts
+        .map(item => calculateMatch(item, prefs))
+        .sort((a, b) => b.score - a.score || a.price - b.price)
+        .slice(0, 6);
+
+      document.getElementById('productList').innerHTML = ranked.map(item => {
+        const isGloss = item.texture === 'dewy' || item.texture === 'glossy';
+        const tagsHtml = item.matchedTags.map(t => `<span class="tag-pill">✓ ${t}</span>`).join('');
+        return `
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card lip-card h-100">
+              <div class="swatch-banner">
+                <span class="match-badge">契合度 ${item.score}%</span>
+                <div class="swatch-circle ${isGloss ? 'gloss-effect' : ''}" style="background:${item.hex};"></div>
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <small class="text-uppercase fw-bold text-muted">${item.brand}</small>
+                  <span class="fw-bold text-danger">NT$ ${item.price}</span>
+                </div>
+                <h3 class="h6 fw-bold mb-2">${item.name}</h3>
+                <div class="mb-2">${tagsHtml}</div>
+                <p class="card-text small text-muted flex-grow-1">${item.highlight}</p>
+                <button type="button" class="btn btn-outline-rose btn-sm w-100 mt-2" onclick="openDetail(${item.id})">
+                  查看試色與上唇建議
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDetail(id) {
+      const p = lipProducts.find(x => x.id === id);
+      const isGloss = p.texture === 'dewy' || p.texture === 'glossy';
+      document.getElementById('modalTitle').textContent = `${p.brand} ${p.name}`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="text-center py-3 mb-3 rounded-4" style="background:#faf3f2;">
+          <div class="swatch-circle ${isGloss ? 'gloss-effect' : ''} mx-auto mb-2" style="background:${p.hex}; width:80px; height:80px;"></div>
+          <span class="badge text-bg-light border">參考色碼 ${p.hex}</span>
+        </div>
+        <ul class="list-unstyled small mb-3">
+          <li class="mb-1"><strong>參考售價：</strong>NT$ ${p.price}（${labels.budget[p.budget]}）</li>
+          <li class="mb-1"><strong>唇彩質地：</strong>${labels.texture[p.texture]}</li>
+          <li class="mb-1"><strong>推薦膚色：</strong>${p.skinTones.map(s => labels.skin[s]).join('、')}</li>
+          <li class="mb-1"><strong>適用場合：</strong>${p.occasions.map(o => labels.occasion[o]).join('、')}</li>
+        </ul>
+        <div class="p-3 rounded-3 mb-2" style="background:#fdf8f6;">
+          <div class="fw-bold small mb-1">特色亮點</div>
+          <div class="small text-muted">${p.highlight}</div>
+        </div>
+        <div class="p-3 rounded-3" style="background:#fff5f5;">
+          <div class="fw-bold small mb-1 text-danger">上唇小撇步</div>
+          <div class="small text-muted">${p.tip}</div>
+        </div>
+      `;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('detailModal')).show();
+    }
+
+    document.querySelectorAll('input[type="radio"]').forEach(input => {
+      input.addEventListener('change', renderRecommendations);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      document.getElementById('skin-neutral').checked = true;
+      document.getElementById('budget-all').checked = true;
+      document.getElementById('tex-dewy').checked = true;
+      document.getElementById('occ-daily').checked = true;
+      renderRecommendations();
+    });
+
+    renderRecommendations();
+  </script>
+</body>
+</html>
