@@ -14,11 +14,11 @@ Choose your lipstick
 
   <!-- =========================================================
        【追蹤碼區塊】二選一（或全裝）：
-       去 Microsoft Clarity 或 Google Analytics 4 複製追蹤碼後，
-       直接貼在下方註解線之間即可。
+       開啟 GitHub Pages 拿到網址後，去 Microsoft Clarity 或 GA4
+       複製追蹤碼，直接貼在下方註解線之間即可。
        ========================================================= -->
 
-  <!-- 範例 1：Microsoft Clarity（取消註解並把 YOUR_CLARITY_ID 換成你的專案代碼）
+  <!-- 範例 1：Microsoft Clarity（移除前後註解符號並將 YOUR_CLARITY_ID 換成你的專案代碼）
   <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -28,7 +28,7 @@ Choose your lipstick
   </script>
   -->
 
-  <!-- 範例 2：Google Analytics 4（取消註解並把 G-XXXXXXXXXX 換成你的評估 ID）
+  <!-- 範例 2：Google Analytics 4（移除前後註解符號並將 G-XXXXXXXXXX 換成你的評估 ID）
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -122,7 +122,7 @@ Choose your lipstick
       box-shadow: 0 4px 10px rgba(184, 93, 102, 0.28);
     }
 
-    /* 唇彩卡片與色票 */
+    /* 唇彩卡片與商品圖片 */
     .lip-card {
       border: none;
       border-radius: 18px;
@@ -136,12 +136,23 @@ Choose your lipstick
       box-shadow: 0 12px 26px rgba(184, 93, 102, 0.15);
     }
     .swatch-banner {
-      height: 112px;
+      height: 195px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      background: #faf3f2;
+      background: #ffffff;
+      border-bottom: 1px solid #f4e8e7;
+      overflow: hidden;
+    }
+    .lip-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .lip-card:hover .lip-photo {
+      transform: scale(1.04);
     }
     .swatch-circle {
       width: 68px;
@@ -150,7 +161,6 @@ Choose your lipstick
       box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), inset 0 -6px 10px rgba(0, 0, 0, 0.15);
       position: relative;
     }
-    /* 水光與鏡面反光效果 */
     .swatch-circle.gloss-effect::after {
       content: "";
       position: absolute;
@@ -166,12 +176,14 @@ Choose your lipstick
       position: absolute;
       top: 12px;
       right: 12px;
+      z-index: 2;
       background: var(--rose-main);
       color: #fff;
       font-size: 0.78rem;
       font-weight: 500;
-      padding: 0.3rem 0.7rem;
+      padding: 0.32rem 0.75rem;
       border-radius: 50px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
     }
     .tag-pill {
       display: inline-block;
@@ -182,6 +194,21 @@ Choose your lipstick
       color: var(--rose-dark);
       margin-right: 4px;
       margin-bottom: 4px;
+    }
+    .modal-lip-photo {
+      max-height: 210px;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .color-dot-mini {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      vertical-align: middle;
+      margin-right: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
     }
 
     /* 手風琴 Q&A */
@@ -431,6 +458,7 @@ Choose your lipstick
     const lipProducts = [
       {
         id: 1, brand: "ROM&ND", name: "果汁唇釉 #23 核桃果仁", hex: "#A6534C",
+        img: "./images/lip1.jpg",
         price: 399, budget: "low", texture: "glossy",
         skinTones: ["warm", "neutral", "olive"], occasions: ["daily", "date"],
         highlight: "成膜快、不黏膩，帶紅棕調的溫柔烤奶色，素顏薄擦也提氣色。",
@@ -438,6 +466,7 @@ Choose your lipstick
       },
       {
         id: 2, brand: "KATE", name: "怪獸級持色唇膏 #03 暖陽奶茶", hex: "#C27564",
+        img: "./images/lip2.jpg",
         price: 430, budget: "low", texture: "dewy",
         skinTones: ["warm", "neutral"], occasions: ["daily", "work"],
         highlight: "開架持色王者，水潤不乾澀，低飽和奶茶色上學通勤百搭不出錯。",
@@ -445,6 +474,7 @@ Choose your lipstick
       },
       {
         id: 3, brand: "Peripera", name: "冰糖水光唇釉 #03 玫瑰冰茶", hex: "#BD5E6E",
+        img: "./images/lip3.jpg",
         price: 320, budget: "low", texture: "glossy",
         skinTones: ["cool", "neutral"], occasions: ["daily", "date"],
         highlight: "冷調清透玫瑰粉，瞬間提亮膚色，減齡又有透明感。",
@@ -452,6 +482,7 @@ Choose your lipstick
       },
       {
         id: 4, brand: "Maybelline", name: "超持久霧感液態唇膏 #135 旅人", hex: "#9E453B",
+        img: "./images/lip4.jpg",
         price: 360, budget: "low", texture: "velvet",
         skinTones: ["warm", "olive"], occasions: ["date", "party"],
         highlight: "聚餐吃飯幾乎不掉色的超強啞光，復古焦糖紅棕色氣場滿分。",
@@ -459,6 +490,7 @@ Choose your lipstick
       },
       {
         id: 5, brand: "INTO YOU", name: "女主角唇泥 #EM08 赤陶土色", hex: "#9A3F38",
+        img: "./images/lip5.jpg",
         price: 299, budget: "low", texture: "matte",
         skinTones: ["warm", "olive", "neutral"], occasions: ["work", "date"],
         highlight: "綿密泥狀質地能有效柔焦唇紋，顯白不挑黃皮與橄欖肌。",
@@ -466,6 +498,7 @@ Choose your lipstick
       },
       {
         id: 6, brand: "3CE", name: "柔霧唇釉 #TAUPE 磚紅土橘", hex: "#99362E",
+        img: "./images/lip6.jpg",
         price: 580, budget: "mid", texture: "matte",
         skinTones: ["warm", "olive"], occasions: ["work", "party"],
         highlight: "經典韓系磚紅棕色，薄擦知性提氣色、厚擦高級有氣勢。",
@@ -473,6 +506,7 @@ Choose your lipstick
       },
       {
         id: 7, brand: "Laka", name: "果然持久水光唇釉 #108 鹹甜無花果", hex: "#AE535B",
+        img: "./images/lip7.jpg",
         price: 520, budget: "mid", texture: "glossy",
         skinTones: ["cool", "neutral", "olive"], occasions: ["daily", "work", "date"],
         highlight: "中性無花果玫瑰色，不挑膚色也不螢光，玻璃水光極透亮。",
@@ -480,6 +514,7 @@ Choose your lipstick
       },
       {
         id: 8, brand: "MAC", name: "絲柔粉霧唇膏 #Mull It Over 焦糖蜜桃", hex: "#C27D6D",
+        img: "./images/lip8.jpg",
         price: 850, budget: "mid", texture: "matte",
         skinTones: ["warm", "neutral"], occasions: ["daily", "work"],
         highlight: "溫柔知性的霧面杏桃奶茶色，滑順好推不卡皮，通勤首選。",
@@ -487,6 +522,7 @@ Choose your lipstick
       },
       {
         id: 9, brand: "MAC", name: "極自我鎖色唇釉 #99 濃郁莓果紅", hex: "#8B263B",
+        img: "./images/lip9.jpg",
         price: 980, budget: "mid", texture: "velvet",
         skinTones: ["cool", "olive"], occasions: ["date", "party"],
         highlight: "藍調濃郁紅莓啞光，冷白皮與橄欖肌擦上超級顯牙白。",
@@ -494,13 +530,15 @@ Choose your lipstick
       },
       {
         id: 10, brand: "OPERA", name: "渲漾水色唇膏 #05 花嫁珊瑚", hex: "#DB6D67",
+        img: "./images/lip10.jpg",
         price: 520, budget: "mid", texture: "dewy",
         skinTones: ["warm", "neutral", "cool"], occasions: ["daily", "date"],
         highlight: "如潤唇膏般滑順保濕，帶自然好氣色的清透珊瑚粉，素顏必備。",
-        tip: "不需照鏡子也能隨手補擦，非常適合極乾唇。"
+        tip: "不需照鏡子也能隨手補擦，適合極乾唇。"
       },
       {
         id: 11, brand: "YSL", name: "情挑誘光水唇膏 #122 曖昧無花果", hex: "#A84947",
+        img: "./images/lip11.jpg",
         price: 1580, budget: "high", texture: "dewy",
         skinTones: ["warm", "neutral", "olive"], occasions: ["work", "date"],
         highlight: "專櫃級水光潤澤感，暖調紅茶無花果色優雅顯貴氣，四季百搭。",
@@ -508,6 +546,7 @@ Choose your lipstick
       },
       {
         id: 12, brand: "YSL", name: "奢華印記鎖心光唇釉 #610 冰烏龍奶凍", hex: "#B56A5C",
+        img: "./images/lip12.jpg",
         price: 1580, budget: "high", texture: "glossy",
         skinTones: ["warm", "neutral"], occasions: ["daily", "work", "date"],
         highlight: "輕盈水膜質地搭配烏龍奶茶色，高級質感與日常百搭兼具。",
@@ -515,6 +554,7 @@ Choose your lipstick
       },
       {
         id: 13, brand: "Dior", name: "癮誘粉漾潤唇膏 #001 嬰兒粉", hex: "#DE8FA0",
+        img: "./images/lip13.jpg",
         price: 1380, budget: "high", texture: "dewy",
         skinTones: ["cool", "neutral"], occasions: ["daily", "work"],
         highlight: "依唇部含水量自然校色，極致保濕，冷白皮素顏首選。",
@@ -522,6 +562,7 @@ Choose your lipstick
       },
       {
         id: 14, brand: "Giorgio Armani", name: "奢華絲絨訂製唇萃 #405 爛番茄紅", hex: "#B23022",
+        img: "./images/lip14.jpg",
         price: 1500, budget: "high", texture: "velvet",
         skinTones: ["warm", "neutral", "olive"], occasions: ["date", "party"],
         highlight: "顯白代表作！帶橘調的濃郁番茄紅，黃皮一擦立刻提亮一階。",
@@ -529,6 +570,7 @@ Choose your lipstick
       },
       {
         id: 15, brand: "Chanel", name: "超炫耀的絲絨唇膏 #58 氣質紅棕", hex: "#8E3339",
+        img: "./images/lip15.jpg",
         price: 1580, budget: "high", texture: "matte",
         skinTones: ["cool", "neutral", "olive"], occasions: ["work", "party"],
         highlight: "低調有質感的玫瑰紅棕色，微霧絲絨妝效，重要會議或晚宴必備。",
@@ -536,6 +578,7 @@ Choose your lipstick
       },
       {
         id: 16, brand: "Chanel", name: "超炫耀釉光唇萃 #75 焦糖栗子", hex: "#9E4F46",
+        img: "./images/lip16.jpg",
         price: 1580, budget: "high", texture: "glossy",
         skinTones: ["warm", "olive"], occasions: ["work", "date", "party"],
         highlight: "持色力優異的鏡面唇萃，溫潤栗子奶茶棕不沾杯也不顯老氣。",
@@ -612,7 +655,9 @@ Choose your lipstick
             <div class="card lip-card h-100">
               <div class="swatch-banner">
                 <span class="match-badge">契合度 ${item.score}%</span>
-                <div class="swatch-circle ${isGloss ? 'gloss-effect' : ''}" style="background:${item.hex};"></div>
+                <img src="${item.img}" alt="${item.brand} ${item.name}" class="lip-photo"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="swatch-circle ${isGloss ? 'gloss-effect' : ''}" style="background:${item.hex}; display:none;"></div>
               </div>
               <div class="card-body d-flex flex-column">
                 <div class="d-flex justify-content-between align-items-center mb-1">
@@ -637,9 +682,15 @@ Choose your lipstick
       const isGloss = p.texture === 'dewy' || p.texture === 'glossy';
       document.getElementById('modalTitle').textContent = `${p.brand} ${p.name}`;
       document.getElementById('modalBody').innerHTML = `
-        <div class="text-center py-3 mb-3 rounded-4" style="background:#faf3f2;">
-          <div class="swatch-circle ${isGloss ? 'gloss-effect' : ''} mx-auto mb-2" style="background:${p.hex}; width:80px; height:80px;"></div>
-          <span class="badge text-bg-light border">參考色碼 ${p.hex}</span>
+        <div class="text-center py-3 mb-3 rounded-4 bg-white border">
+          <img src="${p.img}" alt="${p.brand} ${p.name}" class="modal-lip-photo mb-2"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <div class="swatch-circle ${isGloss ? 'gloss-effect' : ''} mx-auto mb-2" style="background:${p.hex}; width:80px; height:80px; display:none;"></div>
+          <div>
+            <span class="badge text-bg-light border">
+              <span class="color-dot-mini" style="background:${p.hex};"></span>參考色碼 ${p.hex}
+            </span>
+          </div>
         </div>
         <ul class="list-unstyled small mb-3">
           <li class="mb-1"><strong>參考售價：</strong>NT$ ${p.price}（${labels.budget[p.budget]}）</li>
