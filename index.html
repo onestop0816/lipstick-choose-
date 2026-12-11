@@ -363,10 +363,52 @@ Choose your lipstick
     <!-- 4. 推薦結果區（RWD：手機1欄、平板2欄、桌機3欄） -->
     <section id="results" class="mb-5">
       <div class="mb-3">
-        <h2 class="h4 fw-bold mb-1">Step 2. 為你精選的 Top 6 推薦唇彩</h2>
+        <h2 class="h4 fw-bold mb-1">Step 2. 為你嚴選的 Top 6 推薦唇彩</h2>
         <p class="text-muted small mb-0" id="currentConditionText"></p>
       </div>
       <div class="row g-4" id="productList"></div>
+    </section>
+    <section id="user-share" class="mb-5">
+      <div class="card filter-card p-4 p-md-5">
+        <div class="mb-3">
+          <span class="badge rounded-pill mb-2" style="background:var(--rose-soft); color:var(--rose-dark);">社群私藏投稿</span>
+          <h2 class="h4 fw-bold mb-1">Step 3. 分享你的嚴選唇彩</h2>
+          <p class="text-muted small mb-0">清單裡沒有你的愛用品嗎？下方輸入品牌、色號與心得，立刻加入推薦牆！</p>
+        </div>
+
+        <form id="customLipForm" class="row g-3 mt-1">
+          <div class="col-12 col-md-4">
+            <label for="userBrand" class="form-label small fw-bold">品牌名稱 *</label>
+            <input type="text" class="form-control custom-input" id="userBrand" placeholder="例如：Dior、ROM&ND" required>
+          </div>
+          <div class="col-12 col-md-5">
+            <label for="userShade" class="form-label small fw-bold">色號 *</label>
+            <input type="text" class="form-control custom-input" id="userShade" placeholder="例如：#720" required>
+          </div>
+          <div class="col-12 col-md-3">
+            <label for="userTexture" class="form-label small fw-bold">唇彩質地</label>
+            <select class="form-select custom-input" id="userTexture">
+              <option value="水光">水光（清透潤澤）</option>
+              <option value="鏡面">鏡面（玻璃唇）</option>
+              <option value="霧面">霧面（柔焦微霧）</option>
+              <option value="啞光">啞光（極致粉霧）</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="userNickname" class="form-label small fw-bold">你的暱稱（選填）</label>
+            <input type="text" class="form-control custom-input" id="userNickname" placeholder="例如：新竹小美">
+          </div>
+          <div class="col-12 d-flex align-items-center justify-content-between flex-wrap gap-2 pt-2">
+            <span id="submitFeedback" class="small text-success fw-bold" style="display:none;">✓ 已成功新增你的愛用品到下方推薦牆！</span>
+            <button type="submit" class="btn btn-rose ms-auto">＋ 加入我的愛用品</button>
+          </div>
+        </form>
+
+        <hr class="my-4" style="border-color:#eedcdd;">
+
+        <h3 class="h6 fw-bold mb-3" style="color:var(--rose-dark);">大家私藏的愛用品牆</h3>
+        <div class="row g-3" id="communityList"></div>
+      </div>
     </section>
 
     <!-- 5. 選色小教室（Bootstrap Accordion） -->
